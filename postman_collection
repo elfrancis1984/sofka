@@ -1,0 +1,251 @@
+{
+  "info": {
+    "name": "Microservicios - Sofka (Cliente/Persona & Cuenta/Movimientos)",
+    "_postman_id": "e1b5b820-2b9a-4a7b-9f2d-20250827195343",
+    "description": "Colección Sofka",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Crear Cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{identity_base}}/clientes",
+              "host": [
+                "{{identity_base}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"persona\": {\n    \"nombre\": \"Jose Lema\",\n    \"genero\": \"MASCULINO\",\n    \"edad\": 40,\n    \"identificacion\": \"ID-JL-001\",\n    \"direccion\": \"Otavalo sn y principal\",\n    \"telefono\": \"098254785\"\n  },\n  \"contrasena\": \"1234\",\n  \"estado\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar Clientes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{identity_base}}/clientes",
+              "host": [
+                "{{identity_base}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener Cliente por ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{identity_base}}/clientes/{{id}}",
+              "host": [
+                "{{identity_base}}"
+              ],
+              "path": [
+                "clientes",
+                "{{id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Cliente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{identity_base}}/clientes/{{id}}",
+              "host": [
+                "{{identity_base}}"
+              ],
+              "path": [
+                "clientes",
+                "{{id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"estado\": true}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar Cliente",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{identity_base}}/clientes/{{id}}",
+              "host": [
+                "{{identity_base}}"
+              ],
+              "path": [
+                "clientes",
+                "{{id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cuentas",
+      "item": [
+        {
+          "name": "Crear Cuenta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{accounts_base}}/cuentas",
+              "host": [
+                "{{accounts_base}}"
+              ],
+              "path": [
+                "cuentas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"478758\",\n  \"tipoCuenta\": \"AHORRO\",\n  \"saldoInicial\": 2000.0,\n  \"estado\": true,\n  \"clienteUuid\": \"00000000-0000-0000-0000-000000000001\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar Cuentas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{accounts_base}}/cuentas",
+              "host": [
+                "{{accounts_base}}"
+              ],
+              "path": [
+                "cuentas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear Movimiento (Depósito)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{accounts_base}}/movimientos",
+              "host": [
+                "{{accounts_base}}"
+              ],
+              "path": [
+                "movimientos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"225487\",\n  \"tipoMovimiento\": \"DEPOSITO\",\n  \"valor\": 600.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear Movimiento (Retiro)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{accounts_base}}/movimientos",
+              "host": [
+                "{{accounts_base}}"
+              ],
+              "path": [
+                "movimientos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"478758\",\n  \"tipoMovimiento\": \"RETIRO\",\n  \"valor\": 575.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Reporte de Estado de Cuenta",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{accounts_base}}/reportes?cliente={{clienteUuid}}&desde=2022-02-01&hasta=2022-02-28",
+              "host": [
+                "{{accounts_base}}"
+              ],
+              "path": [
+                "reportes"
+              ],
+              "query": [
+                {
+                  "key": "cliente",
+                  "value": "{{clienteUuid}}"
+                },
+                {
+                  "key": "desde",
+                  "value": "2022-02-01"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2022-02-28"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "identity_base",
+      "value": "http://localhost:8081/api"
+    },
+    {
+      "key": "accounts_base",
+      "value": "http://localhost:8082/api"
+    },
+    {
+      "key": "clienteUuid",
+      "value": "00000000-0000-0000-0000-000000000001"
+    }
+  ]
+}
